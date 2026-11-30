@@ -17,3 +17,9 @@ metodo/guion-*
 # Copias de lectura para Sol, generadas por _shared/scripts/md-a-html.py desde un .md.
 # Se regeneran: no van a git ni al respaldo (decisión 30A de Sol, 6/10/2026).
 *.lectura.html
+
+# Estado local de unlazy: nunca se versiona, tampoco dentro de las carpetas habilitadas arriba.
+.unlazy/
+**/.unlazy/
+.unlazy-hook-state.json
+**/.unlazy-hook-state.json
