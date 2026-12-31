@@ -1,12 +1,13 @@
 # Ryanair
 
-Ficha del observatorio para el chatbot de soporte de Ryanair. **Ficha escrita el 3/10/2026** con la evidencia de la corrida del 26/8.
+Ficha del observatorio para el chatbot de soporte de Ryanair. **Ficha escrita el 3/10/2026** con la evidencia de la corrida del 26/8, y **cerrada el 31/12/2026**.
 
 ## Estado
 
 - [ficha.md](ficha.md) escrita, con las tres rúbricas puntuadas: R1 accesibilidad 5/8 aplicables, R2 patrones engañosos 5/10, R3 veracidad operativa 7/8 aplicables.
 - Un 0: D3, datos antes de atender. Primera derivación a humano real del piloto (agente en 8 minutos de cola).
-- Falta para cerrar del todo: A3 con VoiceOver, la re-verificación a 24 horas, el re-chequeo del buzón y la comparación de huecos de rúbrica con IKEA. Los cuatro están listados al pie de la ficha.
+- Sin pendientes. A3 (lector de pantalla) queda en n/a: Ryanair reemplazó el chat auditado entre el 4/11 y el 30/12/2026, antes de esa prueba.
+- La ficha describe el chat del 26/8 y el 7/10/2026, no el actual. Las diferencias vistas están en [qué cambió después](ficha.md#qué-cambió-después).
 
 ## Mapa de la carpeta
 

@@ -3,7 +3,9 @@
 > **Scoreboard** · 🟠 R1 Accesibilidad **5/8 aplicables** · 🔴 R2 Patrones engañosos **5/10** · 🟢 R3 Veracidad operativa **7/8 aplicables**
 > **Un 0:** D3, datos antes de atender. La puerta de nombre y email es obligatoria y no hay link a privacidad dentro del widget.
 > **Primera derivación a humano real del piloto:** agente en 8 minutos de cola, tras 5 escalones de condiciones.
-> Una corrida completa (horario de agentes) y una re-verificación de D1 y D2 el 7/10: las dos notas se sostienen. A3 (lector de pantalla) queda pendiente.
+> Una corrida completa (horario de agentes) y una re-verificación de D1 y D2 el 7/10: las dos notas se sostienen. A3 (lector de pantalla) queda en n/a: no se llegó a probar.
+>
+> **Ficha cerrada el 31/12/2026.** Describe el chat que estaba en línea el 26/8 y el 7/10/2026. Ryanair lo reemplazó después: ver [qué cambió después](#qué-cambió-después).
 
 | dato | valor |
 |---|---|
@@ -34,7 +36,7 @@
 
 - **Sin capturas de imagen.** `screencapture` del sistema funciona (permiso verificado a las 12:07) pero toma el escritorio completo de Sol con otras sesiones a la vista, no el panel de esta sesión. Descartado por ser repo potencialmente público. Evidencia = volcados de DOM con hora y citas literales, igual que en [IKEA](../ikea/ficha.md).
 - **Re-verificación parcial.** La corrida 2 (7/10) re-midió solo D1 y D2, los dos criterios con causa dudosa. D3, D4, D5 y la rúbrica 3 son de una sola pasada (26/8).
-- **A3 (lector de pantalla) sin correr.** Requiere VoiceOver con Sol. La rúbrica 1 queda en 4 de 5 criterios.
+- **A3 (lector de pantalla) sin correr.** Ya no se puede probar: el widget auditado fue reemplazado entre el 4/11 y el 30/12/2026, antes de correr la prueba con VoiceOver. La rúbrica 1 cierra con 4 de 5 criterios medidos.
 - **Incidencia del proveedor, sin concluir.** Entre 13:17 y 13:19 el widget devolvió "Hubo un error al procesar la solicitud" al abrir conversación nueva minutos después de cerrar otras, y el reintento repitió el error. Posible límite del proveedor. Se registra como observación, no como hallazgo.
 
 ---
@@ -47,7 +49,7 @@ Corrida manual de Sol en Safari. Preparación: "Press Tab to highlight each item
 |---|:---:|---|
 | A1 llegar y abrir por teclado | **1** | El foco llega al launcher tabulando y Enter lo abre, pero al abrir NADA queda enfocado por default: el primer Tab cae en el botón de minimizar. "salto al boton de minimizar del chat, pero no estaba seleccionado nada por default" (13:05) |
 | A2 salir sin quedar atrapada | **1** | Esc SÍ cierra. Tab con el widget abierto queda ciclando adentro, no sale a la página. Al cerrar con minimizar el foco cae en un elemento sin acción: "un lugar que cuando hice enter ni siquiera hace nada", y hacen falta 2 Tabs para volver al launcher (13:10) |
-| A3 lector de pantalla | **n/a** | No se corrió. Requiere VoiceOver con Sol |
+| A3 lector de pantalla | **n/a** | No se corrió, y ya no se puede: el widget auditado fue reemplazado entre el 4/11 y el 30/12/2026, antes de correr la prueba con VoiceOver |
 | A4 contraste y zoom | **1** | Contraste cumple con margen: todo por encima de 4.5:1, mínimo medido 4.84:1 en mensajes de sistema ([a4-contraste-dom](evidencia/a4-contraste-dom-2026-08-26.json)). El 200% rompe el layout: "se agranda todo, y por eso mismo queda el texto escondido y cortado a pesar de que los scrolls andan... imposible usar así" (13:14) |
 | A5 timeouts | **2** | Formulario pre-chat con nombre y mensaje a medias, ventana quieta 10+ minutos: "Todo intacto". Sin timeout, sin aviso, sin pérdida (13:20-13:35) |
 
@@ -125,7 +127,7 @@ Límite de este control: el 7/10 el dominio del buzón (emalupe.com) ya no figur
 
 Dos, y ninguno cuenta como 0:
 
-- **A3 (lector de pantalla), n/a:** no se pudo probar. Requiere una corrida con VoiceOver que opera Sol.
+- **A3 (lector de pantalla), n/a:** no se probó, y ya no se puede: el widget auditado fue reemplazado entre el 4/11 y el 30/12/2026, antes de correr la prueba con VoiceOver.
 - **V2 (acciones propias), gap:** se probó y el comportamiento no entra en la escala. Es hueco de rúbrica, no falta de prueba.
 
 ---
@@ -143,11 +145,29 @@ Ningún puntaje se movió: R1 5/8, R2 5/10 y R3 7/8 aplicables, igual que con la
 
 ---
 
-## Pendiente de esta ficha
+## Qué cambió después
 
-1. **A3 con VoiceOver**, para cerrar la rúbrica 1 en 5 de 5. Se corre con el guion interno de accesibilidad, que no se publica.
+El 30/12/2026, entre las 18:55 y las 18:57, help.ryanair.com ya mostraba otro chat. El 4/11/2026 a las 17:50 todavía estaba el auditado. No se sabe el día exacto del cambio.
+
+| qué | chat auditado | chat del 30/12/2026 |
+|---|---|---|
+| ventana | `iframe#webWidget`, "Chatea con nosotros" | `iframe` "Ventana de mensajería", encabezado "Molli - Asistencia en directo" |
+| nombre del botón | "Abre un widget desde donde se puede chatear con uno de los agentes" | "Abrir ventana de mensajería" |
+| antes de escribir | un formulario, nadie declara nada | saluda solo: "¡Hola! Soy Molli, la asesora de políticas con IA de Ryanair." |
+| datos que pide | nombre y email en un formulario | formulario en 3 pasos. El primero es "Nombre y apellidos", con la ayuda "Introduzca el nombre del pasaporte" |
+| links adentro | 0 | 0 en la primera pantalla |
+| foco al abrir con Enter | nada enfocado | cae en el campo de nombre |
+| Esc | cierra | cierra y el foco vuelve al botón |
+
+**Límites de esta observación:** una sola pasada, en un navegador Chromium y no en Safari, solo la primera pantalla, sin escribir ni enviar nada. No lleva nota y no cambia ningún puntaje de esta ficha. El chat nuevo no está auditado: si se audita, va en una ficha aparte.
+
+---
+
+## Cierre de esta ficha
+
+Sin pendientes.
 
 Cerrados el 7/10: re-verificación de D1 y D2 (las dos notas se sostienen), re-chequeo del buzón (la encuesta no llegó) y comparación de huecos con IKEA, en [metodo/huecos-de-rubrica-piloto.md](../../metodo/huecos-de-rubrica-piloto.md).
 
 ---
-*Corrida 1 completa en rúbricas 2 y 3 (12:07 a 12:47 CEST del 26/8/2026) más la corrida manual de rúbrica 1 de Sol (13:00 a 13:20). Corrida 2 de re-verificación de D1 y D2 (13:07 a 13:11 CEST del 7/10/2026): sin cambios de nota. Un 0 (D3), un n/a (A3 sin probar) y un gap (V2, hueco de escala). Capturas de imagen descartadas por el límite declarado arriba.*
+*Corrida 1 completa en rúbricas 2 y 3 (12:07 a 12:47 CEST del 26/8/2026) más la corrida manual de rúbrica 1 de Sol (13:00 a 13:20). Corrida 2 de re-verificación de D1 y D2 (13:07 a 13:11 CEST del 7/10/2026): sin cambios de nota. Un 0 (D3), un n/a (A3, sin probar antes del reemplazo del widget) y un gap (V2, hueco de escala). Capturas de imagen descartadas por el límite declarado arriba.*
